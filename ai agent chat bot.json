@@ -1,0 +1,197 @@
+{
+  "name": "ai agent chat bot",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -512,
+        -48
+      ],
+      "id": "9ec4a032-36b0-4af3-9d93-b9c390ac2ed6",
+      "name": "When chat message received",
+      "webhookId": "3f7c9297-2334-4107-9ac8-df6001d3a9f9"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "انت الان جهاز الشركه لوسمحت جاوب علي اسئله العميل انا وصلتها ليك باداه جوجل شيت وابعتها لايميل المالك في حاله فقط ان العميل طلب شراء المنتج وان طلب المنتج تساله اول عن الاسم ورقم الهاتف وترسلهم للايميل"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        -336,
+        -48
+      ],
+      "id": "a6d0cfdd-034f-4020-b5e7-1f11c483ca07",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -368,
+        160
+      ],
+      "id": "5aa36622-7c96-4486-91c6-dd8051b56c92",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "ywQaOps7lwlHqmsw",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "contextWindowLength": 50
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        -240,
+        160
+      ],
+      "id": "0dadf94d-9e5e-46c1-9a8a-c4908fa10888",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "sendTo": "khaledmahamed220@gmail.com",
+        "subject": "customer purchase request",
+        "emailType": "text",
+        "message": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message', ``, 'string') }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.1,
+      "position": [
+        96,
+        144
+      ],
+      "id": "387f2efb-8fe1-47ee-b9f1-e1dbb63c1bde",
+      "name": "Send a message in Gmail",
+      "webhookId": "ec45db94-a53a-4b6c-a0f3-02fbbbf89355",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "sbrLEKZ9Neni0lPY",
+          "name": "Gmail account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1cIDsgIc_8efSHfInSkLvmV7pd-Siv_b3c1eYKxM56OM",
+          "mode": "list",
+          "cachedResultName": "computer company data",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1cIDsgIc_8efSHfInSkLvmV7pd-Siv_b3c1eYKxM56OM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1cIDsgIc_8efSHfInSkLvmV7pd-Siv_b3c1eYKxM56OM/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        -48,
+        160
+      ],
+      "id": "f03fcdc5-27d0-4494-a0c7-db462ec8c67c",
+      "name": "Get row(s) in sheet in Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "MTDLsNuazckJyPSE",
+          "name": "Google Sheets account 2"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        []
+      ]
+    },
+    "Send a message in Gmail": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "fd16f45b-c2d0-4233-bb69-3347db494af5",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "0975231faabc3c337c8acf7d1681744bb2128edf1ec0a0035c737dc89ba1a5d8"
+  },
+  "id": "SFaDtGUxxRVYBN6z",
+  "tags": []
+}
